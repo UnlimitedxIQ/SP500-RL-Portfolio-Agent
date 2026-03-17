@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sp500-rl-portfolio-agent-dashboard-v1"
+version = "0.1.0"
+description = "PRD-locked S&P 500 RL Portfolio Agent + Dashboard"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pyarrow>=16.0",
+  "scipy>=1.13",
+  "torch>=2.3",
+  "streamlit>=1.39",
+  "plotly>=5.24",
+  "python-dateutil>=2.9",
+  "pydantic>=2.8",
+  "kaggle>=1.6",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "websockets>=12.0",
+  "watchdog>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.6",
+]
+wrds = [
+  "wrds>=3.2",
+  "sqlalchemy>=2.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

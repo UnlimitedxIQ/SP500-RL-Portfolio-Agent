@@ -1,0 +1,19 @@
+{
+  "sp500-rl": {
+    "name": "S&P 500 RL Portfolio Agent",
+    "description": "PPO-based portfolio optimization for 50 stocks from ~450 S&P 500 constituents",
+    "root": ".",
+    "runs_dir": "runs",
+    "configs_dir": "configs",
+    "runs_index": "runs_index.parquet",
+    "run_command": "python run_experiment.py --config {config_path}",
+    "strategies": [
+      "ppo_policy",
+      "benchmark_spy",
+      "equal_weight_eligible",
+      "momentum_12_1_topk",
+      "low_vol_topk",
+      "momentum_plus_vol_filter"
+    ]
+  }
+}
